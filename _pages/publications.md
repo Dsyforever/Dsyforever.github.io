@@ -156,7 +156,7 @@ author_profile: false
     <div class="pub-card">
       <p class="pub-title">&ldquo;<em>KCES: Training-Free Defense for Robust Graph Neural Networks via Kernel Complexity</em>.&rdquo;</p>
       <p class="pub-authors">Yaning Jia, <strong>Shenyang Deng</strong>, Chiyu Ma, Yaoqing Yang, Soroush Vosoughi.</p>
-      <p class="pub-venue"><strong>arXiv preprint</strong>.</p>
+      <p class="pub-venue"><strong>CIKM 2026 Oral</strong>.</p>
       <div class="pub-links">
         <a href="https://arxiv.org/abs/2506.11611">arXiv</a>
       </div>
