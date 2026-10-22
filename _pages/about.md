@@ -266,7 +266,7 @@ I am interested in both classical learning theory problems (Rademacher Complexit
     </tr>
     <tr>
       <td><strong>2026.06</strong></td>
-      <td>🎉 Our paper, <a href="https://openreview.net/pdf?id=U812abpXRD"><em>How Does Orthogonalization Adapt to the Neural-Network Hessian Structure? A Gradient Self Outer-Product Analysis at Initialization</em></a>, has been accepted to the <strong>ICML 2026 HILD Workshop</strong>.</td>
+      <td>🎉 Our paper, <a href="https://arxiv.org/abs/2610.28975"><em>How Does Orthogonalization Adapt to the Neural-Network Hessian Structure? A Gradient Self Outer-Product Analysis at Initialization</em></a>, has been accepted to the <strong>ICML 2026 HILD Workshop</strong>.</td>
     </tr>
     <tr>
       <td><strong>2026.05</strong></td>
@@ -477,7 +477,7 @@ I am interested in both classical learning theory problems (Rademacher Complexit
   <p class="sr-block-title">How Does Orthogonalization Adapt to the Neural-Network Hessian Structure? A Gradient Self Outer-Product Analysis at Initialization</p>
   <p class="sr-block-authors"><strong>Shenyang Deng</strong>, Shuhua Yu, Yaoqing Yang</p>
   <p class="sr-block-venue"><em>ICML 2026 Workshop on High-dimensional Learning Dynamics</em></p>
-  <p class="sr-inline-links"><a href="https://openreview.net/pdf?id=U812abpXRD">[OpenReview]</a></p>
+  <p class="sr-inline-links"><a href="https://arxiv.org/abs/2610.28975">[arXiv]</a> <a href="https://openreview.net/pdf?id=U812abpXRD">[OpenReview]</a></p>
 </div>
 
 <div class="sr-image-wrap">
