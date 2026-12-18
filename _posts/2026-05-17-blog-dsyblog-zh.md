@@ -33,10 +33,12 @@ $$\Delta := (WW^T)^{-1/2}W - \mathrm{diag}(WW^T)^{-1/2}W$$
 **主定理**. 设 $W \in \mathbb{R}^{m \times n}$,$W_{ij} \stackrel{\text{iid}}{\sim} \mathcal{N}(0, 1)$,$m$ 固定。存在仅依赖于 $m$ 的正常数 $c_1, c_2, C$,使得当 $n \geq C$ 时:
 
 **(A) 算子范数高概率界**
-$$\mathbb{P}\bigl[\|\Delta\|_{\mathrm{op}} \leq c_1/\sqrt n\bigr] \geq 1 - n^{-2}$$
+$$\mathbb{P}\Bigl[\|\Delta\|_{\mathrm{op}} \leq c_1\sqrt{\tfrac{\log n}{n}}\Bigr] \geq 1 - n^{-2}$$
 
 **(B) Frobenius 范数高概率界**
-$$\mathbb{P}\bigl[\|\Delta\|_F \leq c_2/\sqrt n\bigr] \geq 1 - n^{-2}$$
+$$\mathbb{P}\Bigl[\|\Delta\|_F \leq c_2\sqrt{\tfrac{\log n}{n}}\Bigr] \geq 1 - n^{-2}$$
+
+**注(固定置信度)**. 多出来的 $\sqrt{\log n}$ 因子是要求失败概率随 $n$ 多项式衰减的代价。如果只要求固定的置信度 $1-\delta$,则同样的证明给出:对任意 $\delta\in(0,1)$,存在仅依赖于 $m,\delta$ 的常数 $c_\delta$,使得当 $n$ 充分大时 $\mathbb{P}\bigl[\|\Delta\|_F \leq c_\delta/\sqrt n\bigr]\geq 1-\delta$,即 $\|\Delta\|_F = O_{\mathbb{P}}(1/\sqrt n)$。
 
 ---
 
@@ -81,7 +83,7 @@ $$\mathbb{P}\bigl[Z \geq n + 2\sqrt{nx} + 2x\bigr] \leq e^{-x},\qquad \mathbb{P}
 ### 3.5 高概率事件
 
 定义
-$$\Omega_n := \{\sigma_{\min}(W)\geq\sqrt n/2\}\cap\{\sigma_{\max}(W)\leq 2\sqrt n\}\cap\{\min_i D_{ii}\geq n/2\}\cap\{\|E\|_{\mathrm{op}}\leq c_0\sqrt n\}$$
+$$\Omega_n := \{\sigma_{\min}(W)\geq\sqrt n/2\}\cap\{\sigma_{\max}(W)\leq 2\sqrt n\}\cap\{\min_i D_{ii}\geq n/2\}\cap\{\|E\|_{\mathrm{op}}\leq c_0\sqrt{n\log n}\}$$
 其中 $c_0$ 仅依赖于 $m$。则当 $n$ 充分大时,$\mathbb{P}(\Omega_n^c) \leq n^{-2}$。
 
 **证明**.
@@ -96,11 +98,15 @@ $$\mathbb{P}\bigl[\min_i D_{ii} \geq n/2\bigr] \geq 1 - m e^{-n/16}$$
 
 **(c) $\|E\|_{\mathrm{op}}$ 的界**:每个 $E_{i\ell} = \sum_{k=1}^n W_{ik}W_{\ell k}$($i\neq\ell$)是 $n$ 个独立均值 0、亚指数随机变量之和。由 Bernstein 不等式:
 $$\mathbb{P}[|E_{i\ell}|\geq u] \leq 2\exp\!\bigl(-c\min(u^2/n, u)\bigr)$$
-取 $u = c_0'\sqrt n$($c_0'$ 充分大),概率至少 $1 - e^{-c'n}$。Union bound 对 $\binom{m}{2}$ 对,概率仍至少 $1 - m^2 e^{-c'n}$。
+注意这里不能取 $u \asymp \sqrt n$:此时 $\min(u^2/n, u)$ 是常数,Bernstein 只给出常数阶的尾概率。取 $u = c_0'\sqrt{n\log n}$,其中 $c_0' := \sqrt{3/c}$。当 $n$ 充分大(使得 $u\leq n$)时 $\min(u^2/n, u) = u^2/n = (3/c)\log n$,于是
+$$\mathbb{P}\bigl[|E_{i\ell}|\geq c_0'\sqrt{n\log n}\bigr] \leq 2n^{-3}$$
+Union bound 对 $\binom{m}{2}$ 对,所有非对角元同时满足 $|E_{i\ell}|\leq c_0'\sqrt{n\log n}$ 的概率至少 $1 - m^2 n^{-3}$。
 
-由粗界 $\|E\|_{\mathrm{op}}\leq m\cdot\max_{i,\ell}|E_{i\ell}|\leq c_0\sqrt n$(取 $c_0 = m c_0'$)。
+由粗界 $\|E\|_{\mathrm{op}}\leq m\cdot\max_{i,\ell}|E_{i\ell}|\leq c_0\sqrt{n\log n}$(取 $c_0 = m c_0'$)。
 
-合并 (a)(b)(c) 三个"坏"事件:每个概率指数小,当 $n$ 充分大时总和 $\leq n^{-2}$。$\square$
+合并 (a)(b)(c) 三个"坏"事件:(a)(b) 的概率指数小,(c) 的概率至多 $m^2 n^{-3}$,所以当 $n$ 充分大时总和 $\leq n^{-2}$。$\square$
+
+(对固定置信度 $1-\delta$:改取 $u = c_\delta'\sqrt n$,其中 $c_\delta' := \sqrt{\log(4m^2/\delta)/c}$,则 (c) 的失败概率至多 $\delta/2$,对应事件中的界为 $\|E\|_{\mathrm{op}}\leq m c_\delta'\sqrt n$;这就是主定理后的注。)
 
 ### 3.6 精确微扰恒等式
 
@@ -132,21 +138,21 @@ $$
 在 $\Omega_n$ 上(由 3.5):
 - $\lambda_{\min}(A) = \sigma_{\min}(W)^2 \geq n/4$
 - $\lambda_{\min}(D) \geq n/2$
-- $\|E\|_{\mathrm{op}}\leq c_0\sqrt n$
+- $\|E\|_{\mathrm{op}}\leq c_0\sqrt{n\log n}$
 - $\|W\|_{\mathrm{op}}\leq 2\sqrt n$
 
 代入确定性算子范数界(3.7):分母 $\geq \sqrt{(n/4)(n/2)}\cdot(\sqrt{n/4}+\sqrt{n/2}) \geq c_4 n^{3/2}$,所以
-$$\|A^{-1/2}-D^{-1/2}\|_{\mathrm{op}}\leq \frac{c_0\sqrt n}{c_4 n^{3/2}} = \frac{c_5}{n}$$
+$$\|A^{-1/2}-D^{-1/2}\|_{\mathrm{op}}\leq \frac{c_0\sqrt{n\log n}}{c_4 n^{3/2}} = \frac{c_5\sqrt{\log n}}{n}$$
 
 由 $\Delta = (A^{-1/2}-D^{-1/2})W$:
-$$\|\Delta\|_{\mathrm{op}}\leq \frac{c_5}{n}\cdot 2\sqrt n = \frac{c_1}{\sqrt n}$$
+$$\|\Delta\|_{\mathrm{op}}\leq \frac{c_5\sqrt{\log n}}{n}\cdot 2\sqrt n = c_1\sqrt{\frac{\log n}{n}}$$
 
 由高概率事件(3.5),$\Omega_n$ 概率至少 $1 - n^{-2}$,得结论 (A)。$\square$
 
 ### 4.2 证明 (B):Frobenius 范数高概率界
 
 $\Delta$ 是 $m\times n$ 矩阵,$m$ 固定。由 $\|\Delta\|_F\leq\sqrt m\cdot\|\Delta\|_{\mathrm{op}}$,在 $\Omega_n$ 上:
-$$\|\Delta\|_F\leq \sqrt m\cdot\frac{c_1}{\sqrt n} = \frac{c_2}{\sqrt n}$$
+$$\|\Delta\|_F\leq \sqrt m\cdot c_1\sqrt{\frac{\log n}{n}} = c_2\sqrt{\frac{\log n}{n}}$$
 
 概率同样至少 $1-n^{-2}$,得结论 (B)。$\square$
 
@@ -158,14 +164,15 @@ $$\|\Delta\|_F\leq \sqrt m\cdot\frac{c_1}{\sqrt n} = \frac{c_2}{\sqrt n}$$
 
 | 量 | 估计 | 概率 |
 |---|---|---|
-| $\|\Delta\|_{\mathrm{op}}$ | $\leq c_1/\sqrt n$ | $\geq 1 - n^{-2}$ |
-| $\|\Delta\|_F$ | $\leq c_2/\sqrt n$ | $\geq 1 - n^{-2}$ |
+| $\|\Delta\|_{\mathrm{op}}$ | $\leq c_1\sqrt{\log n/n}$ | $\geq 1 - n^{-2}$ |
+| $\|\Delta\|_F$ | $\leq c_2\sqrt{\log n/n}$ | $\geq 1 - n^{-2}$ |
+| $\|\Delta\|_{\mathrm{op}},\ \|\Delta\|_F$ | $\leq c_\delta/\sqrt n$ | $\geq 1 - \delta$(固定 $\delta$) |
 
-所有 $c_i$ 仅依赖于 $m$(固定),不依赖于 $n$。
+所有 $c_i$ 仅依赖于 $m$(固定),$c_\delta$ 仅依赖于 $m,\delta$,均不依赖于 $n$。
 
 ### 5.2 直觉
 
-回到我们考虑的最简单线性回归 $L(W) = \tfrac{1}{2}\|W\|_F^2$:当 $n\to\infty$、$m$ 固定时,Muon 下降方向 $(WW^T)^{-1/2}W$ 与 RMNP 下降方向 $\mathrm{diag}(WW^T)^{-1/2}W$ 在依概率意义下渐近相等,差异速率为 $\Theta(1/\sqrt n)$。
+回到我们考虑的最简单线性回归 $L(W) = \tfrac{1}{2}\|W\|_F^2$:当 $n\to\infty$、$m$ 固定时,Muon 下降方向 $(WW^T)^{-1/2}W$ 与 RMNP 下降方向 $\mathrm{diag}(WW^T)^{-1/2}W$ 在依概率意义下渐近相等,差异为 $O_{\mathbb{P}}(1/\sqrt n)$(第 6 节的数值实验表明这个速率是紧的)。
 
 差异的本质来源是 $WW^T$ 的非对角部分 $E$:$E_{i\ell} = \langle W_{i\ast}, W_{\ell\ast}\rangle$ 反映"第 $i$ 行和第 $\ell$ 行的相关性"。在高维($n\gg m$)下,独立随机向量近似正交,所以这些非对角元相对量级是 $O(1/\sqrt n)$。
 
@@ -248,9 +255,9 @@ $$\|\Delta\|_F\leq \sqrt m\cdot\frac{c_1}{\sqrt n} = \frac{c_2}{\sqrt n}$$
 
 ### 6.3 结论
 
-对每一个固定的 $m$,两种范数在 log-log 坐标下都与 $1/\sqrt n$ 参考线平行,验证
+对每一个固定的 $m$,两种范数在 log-log 坐标下都与 $1/\sqrt n$ 参考线平行,这与下面的速率一致
 $$\mathbb{E}\|\Delta\|_{\mathrm{op}} = \Theta(1/\sqrt n),\qquad \mathbb{E}\|\Delta\|_F = \Theta(1/\sqrt n)$$
 
 不同 $m$ 的曲线相互平行(同样的斜率 $-1/2$),只在常数因子上有差异,这进一步验证了"$m$ 固定、$n\to\infty$"这一渐近模式与 $m$ 的具体取值无关。
 
-实验结果与理论预测完全一致。
+实验结果与理论预测的 $1/\sqrt n$ 速率一致(定理中的 $\sqrt{\log n}$ 因子只来自对 $1-n^{-2}$ 这一高概率的要求,不影响典型量级)。

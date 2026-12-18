@@ -43,11 +43,13 @@ $$\Delta := (WW^T)^{-1/2}W - \mathrm{diag}(WW^T)^{-1/2}W.$$
 
 **(A) High-probability operator-norm bound**
 
-$$\mathbb{P}\bigl[\|\Delta\|_{\mathrm{op}} \leq c_1/\sqrt n\bigr] \geq 1 - n^{-2}$$
+$$\mathbb{P}\Bigl[\|\Delta\|_{\mathrm{op}} \leq c_1\sqrt{\tfrac{\log n}{n}}\Bigr] \geq 1 - n^{-2}$$
 
 **(B) High-probability Frobenius-norm bound**
 
-$$\mathbb{P}\bigl[\|\Delta\|_F \leq c_2/\sqrt n\bigr] \geq 1 - n^{-2}$$
+$$\mathbb{P}\Bigl[\|\Delta\|_F \leq c_2\sqrt{\tfrac{\log n}{n}}\Bigr] \geq 1 - n^{-2}$$
+
+**Remark (fixed confidence).** The extra $\sqrt{\log n}$ factor is the price of asking for a failure probability that decays polynomially in $n$. If one only asks for a fixed confidence level $1-\delta$, the same proof gives: for every $\delta\in(0,1)$ there is a constant $c_\delta$, depending only on $m$ and $\delta$, such that $\mathbb{P}\bigl[\|\Delta\|_F \leq c_\delta/\sqrt n\bigr]\geq 1-\delta$ for all sufficiently large $n$. In other words, $\|\Delta\|_F = O_{\mathbb{P}}(1/\sqrt n)$.
 
 ---
 
@@ -107,7 +109,7 @@ Reference: B. Laurent and P. Massart (2000), *Ann. Stat.* 28(5), 1302-1338.
 
 Define
 
-$$\Omega_n := \{\sigma_{\min}(W)\geq\sqrt n/2\}\cap\{\sigma_{\max}(W)\leq 2\sqrt n\}\cap\{\min_i D_{ii}\geq n/2\}\cap\{\|E\|_{\mathrm{op}}\leq c_0\sqrt n\},$$
+$$\Omega_n := \{\sigma_{\min}(W)\geq\sqrt n/2\}\cap\{\sigma_{\max}(W)\leq 2\sqrt n\}\cap\{\min_i D_{ii}\geq n/2\}\cap\{\|E\|_{\mathrm{op}}\leq c_0\sqrt{n\log n}\},$$
 
 where $c_0$ depends only on $m$. Then for sufficiently large $n$,
 
@@ -135,15 +137,21 @@ is a sum of $n$ independent mean-zero sub-exponential random variables. Bernstei
 
 $$\mathbb{P}[|E_{i\ell}|\geq u] \leq 2\exp\!\bigl(-c\min(u^2/n, u)\bigr).$$
 
-Choosing $u = c_0'\sqrt n$ with $c_0'$ large enough gives probability at least $1 - e^{-c'n}$. Taking a union bound over the $\binom{m}{2}$ pairs still leaves probability at least $1 - m^2 e^{-c'n}$.
+Note that $u \asymp \sqrt n$ is not enough here: then $\min(u^2/n, u)$ is a constant, and Bernstein only gives a constant-order tail probability. Instead choose $u = c_0'\sqrt{n\log n}$ with $c_0' := \sqrt{3/c}$. For $n$ large enough that $u \leq n$, we have $\min(u^2/n, u) = u^2/n = (3/c)\log n$, so
+
+$$\mathbb{P}\bigl[|E_{i\ell}|\geq c_0'\sqrt{n\log n}\bigr] \leq 2n^{-3}.$$
+
+Taking a union bound over the $\binom{m}{2}$ pairs, all off-diagonal entries satisfy $|E_{i\ell}|\leq c_0'\sqrt{n\log n}$ simultaneously with probability at least $1 - m^2 n^{-3}$.
 
 Using the crude bound
 
-$$\|E\|_{\mathrm{op}}\leq m\cdot\max_{i,\ell}|E_{i\ell}|\leq c_0\sqrt n$$
+$$\|E\|_{\mathrm{op}}\leq m\cdot\max_{i,\ell}|E_{i\ell}|\leq c_0\sqrt{n\log n}$$
 
 with $c_0 = m c_0'$, we conclude the claim.
 
-Finally, combining the three bad events in (a), (b), and (c), each of which has exponentially small probability, shows that for all sufficiently large $n$ their total probability is at most $n^{-2}$. $\square$
+Finally, combine the three bad events: those in (a) and (b) have exponentially small probability, and the one in (c) has probability at most $m^2 n^{-3}$, so for all sufficiently large $n$ their total probability is at most $n^{-2}$. $\square$
+
+(For a fixed confidence level $1-\delta$: choose instead $u = c_\delta'\sqrt n$ with $c_\delta' := \sqrt{\log(4m^2/\delta)/c}$. Then the failure probability in (c) is at most $\delta/2$, and the event carries the bound $\|E\|_{\mathrm{op}}\leq m c_\delta'\sqrt n$. This gives the remark after the main theorem.)
 
 ### 3.6 An exact perturbation identity
 
@@ -178,7 +186,7 @@ On the event $\Omega_n$ from Section 3.5,
 
 - $\lambda_{\min}(A) = \sigma_{\min}(W)^2 \geq n/4$
 - $\lambda_{\min}(D) \geq n/2$
-- $\|E\|_{\mathrm{op}}\leq c_0\sqrt n$
+- $\|E\|_{\mathrm{op}}\leq c_0\sqrt{n\log n}$
 - $\|W\|_{\mathrm{op}}\leq 2\sqrt n$
 
 Substituting into the deterministic bound from Section 3.7, the denominator satisfies
@@ -187,11 +195,11 @@ $$\sqrt{(n/4)(n/2)}\cdot(\sqrt{n/4}+\sqrt{n/2}) \geq c_4 n^{3/2},$$
 
 so
 
-$$\|A^{-1/2}-D^{-1/2}\|_{\mathrm{op}}\leq \frac{c_0\sqrt n}{c_4 n^{3/2}} = \frac{c_5}{n}.$$
+$$\|A^{-1/2}-D^{-1/2}\|_{\mathrm{op}}\leq \frac{c_0\sqrt{n\log n}}{c_4 n^{3/2}} = \frac{c_5\sqrt{\log n}}{n}.$$
 
 Since $\Delta = (A^{-1/2}-D^{-1/2})W$, we get
 
-$$\|\Delta\|_{\mathrm{op}}\leq \frac{c_5}{n}\cdot 2\sqrt n = \frac{c_1}{\sqrt n}.$$
+$$\|\Delta\|_{\mathrm{op}}\leq \frac{c_5\sqrt{\log n}}{n}\cdot 2\sqrt n = c_1\sqrt{\frac{\log n}{n}}.$$
 
 Because $\mathbb{P}(\Omega_n) \geq 1 - n^{-2}$ by Section 3.5, this proves part (A). $\square$
 
@@ -203,7 +211,7 @@ $$\|\Delta\|_F\leq\sqrt m\cdot\|\Delta\|_{\mathrm{op}}.$$
 
 Therefore, on $\Omega_n$,
 
-$$\|\Delta\|_F\leq \sqrt m\cdot\frac{c_1}{\sqrt n} = \frac{c_2}{\sqrt n}.$$
+$$\|\Delta\|_F\leq \sqrt m\cdot c_1\sqrt{\frac{\log n}{n}} = c_2\sqrt{\frac{\log n}{n}}.$$
 
 The same probability bound $1-n^{-2}$ then proves part (B). $\square$
 
@@ -215,16 +223,15 @@ The same probability bound $1-n^{-2}$ then proves part (B). $\square$
 
 | Quantity | Estimate | Probability |
 |---|---|---|
-| $\|\Delta\|_{\mathrm{op}}$ | $\leq c_1/\sqrt n$ | $\geq 1 - n^{-2}$ |
-| $\|\Delta\|_F$ | $\leq c_2/\sqrt n$ | $\geq 1 - n^{-2}$ |
+| $\|\Delta\|_{\mathrm{op}}$ | $\leq c_1\sqrt{\log n/n}$ | $\geq 1 - n^{-2}$ |
+| $\|\Delta\|_F$ | $\leq c_2\sqrt{\log n/n}$ | $\geq 1 - n^{-2}$ |
+| $\|\Delta\|_{\mathrm{op}},\ \|\Delta\|_F$ | $\leq c_\delta/\sqrt n$ | $\geq 1 - \delta$ (fixed $\delta$) |
 
-All constants $c_i$ depend only on the fixed row dimension $m$, and not on $n$.
+The constants $c_i$ depend only on the fixed row dimension $m$, and $c_\delta$ only on $m$ and $\delta$; none of them depends on $n$.
 
 ### 5.2 Intuition
 
-Returning to the basic linear-regression loss $L(W) = \tfrac{1}{2}\|W\|_F^2$, when $n\to\infty$ with $m$ fixed, the Muon descent direction $(WW^T)^{-1/2}W$ and the RMNP descent direction $\mathrm{diag}(WW^T)^{-1/2}W$ become asymptotically identical in probability, with gap size $\Theta(1/\sqrt n)$.
-
-The source of the gap is exactly the off-diagonal part $E$ of $WW^T$. The entry $E_{i\ell} = \langle W_{i\ast}, W_{\ell\ast}\rangle$ measures the correlation between row $i$ and row $\ell$. In high dimension, when $n\gg m$, independent random vectors are nearly orthogonal, so these off-diagonal terms are of relative order $O(1/\sqrt n)$. 
+Returning to the basic linear-regression loss $L(W) = \tfrac{1}{2}\|W\|_F^2$, when $n\to\infty$ with $m$ fixed, the Muon descent direction $(WW^T)^{-1/2}W$ and the RMNP descent direction $\mathrm{diag}(WW^T)^{-1/2}W$ become asymptotically identical in probability, with a gap of size $O_{\mathbb{P}}(1/\sqrt n)$ (the numerical experiment in Section 6 indicates that this rate is tight).
 
 The source of the gap is exactly the off-diagonal part $E$ of $WW^T$. The entry $E_{i\ell} = \langle W_{i\ast}, W_{\ell\ast}\rangle$ measures the correlation between row $i$ and row $\ell$. In high dimension, when $n\gg m$, independent random vectors are nearly orthogonal, so these off-diagonal terms are of relative order $O(1/\sqrt n)$.
 
@@ -307,10 +314,10 @@ Intuitively, RMNP normalizes each row independently and produces $m$ unit vector
 
 ### 6.3 Conclusion
 
-For each fixed $m$, both norms are parallel to the reference line $1/\sqrt n$ in log-log coordinates, verifying
+For each fixed $m$, both norms are parallel to the reference line $1/\sqrt n$ in log-log coordinates, consistent with
 
 $$\mathbb{E}\|\Delta\|_{\mathrm{op}} = \Theta(1/\sqrt n),\qquad \mathbb{E}\|\Delta\|_F = \Theta(1/\sqrt n).$$
 
 The curves for different values of $m$ are themselves parallel to one another, with the same slope $-1/2$ and only different constant factors. This further confirms that the asymptotic regime of "fixed $m$, $n\to\infty$" is independent of the particular value of $m$.
 
-The experimental results match the theoretical prediction exactly.
+The experimental results match the predicted $1/\sqrt n$ rate. The $\sqrt{\log n}$ factor in the theorem comes only from requiring probability $1-n^{-2}$ and does not affect the typical size of the gap.
